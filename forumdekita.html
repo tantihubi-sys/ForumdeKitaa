@@ -1,0 +1,1408 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="ForumdeKita - Platform partisipasi warga untuk pengembangan desa">
+    <meta name="theme-color" content="#4CAF50">
+    <title>ForumdeKita - Forum Desa Digital</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <link rel="manifest" href="#" id="manifest-placeholder">
+    
+    <style>
+        :root {
+            --hijau-desa: #4CAF50;
+            --kuning-ide: #FFEB3B;
+            --biru-langit: #2196F3;
+            --abu-netral: #F5F5F5;
+            --text-dark: #333;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            font-size: 16px;
+            background-color: var(--abu-netral);
+            color: var(--text-dark);
+        }
+        
+        body.dark-mode {
+            background-color: #1a1a1a;
+            color: #e0e0e0;
+        }
+        
+        body.dark-mode .card {
+            background-color: #2a2a2a;
+            color: #e0e0e0;
+        }
+        
+        body.dark-mode .navbar {
+            background-color: #2a2a2a !important;
+        }
+        
+        body.dark-mode .list-group-item {
+            background-color: #2a2a2a;
+            color: #e0e0e0;
+            border-color: #444;
+        }
+        
+        .navbar {
+            background: linear-gradient(135deg, var(--hijau-desa) 0%, #45a049 100%);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 24px;
+            color: white !important;
+        }
+        
+        .nav-link {
+            color: white !important;
+            font-weight: 500;
+            margin: 0 5px;
+            transition: all 0.3s;
+        }
+        
+        .nav-link:hover {
+            transform: translateY(-2px);
+        }
+        
+        .btn-primary {
+            background-color: var(--biru-langit);
+            border: none;
+            padding: 12px 30px;
+            font-size: 18px;
+            font-weight: 600;
+            border-radius: 25px;
+            transition: all 0.3s;
+        }
+        
+        .btn-primary:hover {
+            background-color: #1976D2;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(33, 150, 243, 0.3);
+        }
+        
+        .btn-success {
+            background-color: var(--hijau-desa);
+            border: none;
+            padding: 12px 30px;
+            font-size: 18px;
+            font-weight: 600;
+            border-radius: 25px;
+        }
+        
+        .btn-warning {
+            background-color: var(--kuning-ide);
+            border: none;
+            color: var(--text-dark);
+            font-weight: 600;
+        }
+        
+        .card {
+            border: none;
+            border-radius: 15px;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+            animation: fadeIn 0.5s;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 25px rgba(0,0,0,0.15);
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .hero-section {
+            background: linear-gradient(135deg, var(--hijau-desa) 0%, #45a049 100%);
+            color: white;
+            padding: 60px 0;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .hero-section h1 {
+            font-size: 36px;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+        
+        .hero-section p {
+            font-size: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .icon-feature {
+            font-size: 48px;
+            color: var(--hijau-desa);
+            margin-bottom: 15px;
+        }
+        
+        .idea-card {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .vote-section {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 20px;
+        }
+        
+        .vote-btn {
+            background: none;
+            border: none;
+            font-size: 28px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .vote-btn:hover {
+            transform: scale(1.2);
+        }
+        
+        .vote-btn.active {
+            color: var(--biru-langit);
+        }
+        
+        .form-control, .form-select {
+            border-radius: 10px;
+            padding: 12px;
+            font-size: 16px;
+            border: 2px solid #ddd;
+        }
+        
+        .form-control:focus, .form-select:focus {
+            border-color: var(--hijau-desa);
+            box-shadow: 0 0 0 0.2rem rgba(76, 175, 80, 0.25);
+        }
+        
+        .badge-category {
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+        
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: white;
+            box-shadow: 0 -2px 10px rgba(0,0,0,0.1);
+            z-index: 1000;
+            display: none;
+        }
+        
+        .bottom-nav.active {
+            display: block;
+        }
+        
+        .bottom-nav-item {
+            flex: 1;
+            text-align: center;
+            padding: 12px 0;
+            color: #666;
+            text-decoration: none;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            transition: all 0.3s;
+        }
+        
+        .bottom-nav-item.active {
+            color: var(--hijau-desa);
+        }
+        
+        .bottom-nav-item i {
+            font-size: 24px;
+            margin-bottom: 5px;
+        }
+        
+        .bottom-nav-item span {
+            font-size: 12px;
+        }
+        
+        .page-content {
+            padding-bottom: 80px;
+        }
+        
+        .progress-bar {
+            background-color: var(--hijau-desa);
+            transition: width 0.5s ease;
+        }
+        
+        .comment-section {
+            background-color: #f8f9fa;
+            border-radius: 10px;
+            padding: 15px;
+            margin-top: 15px;
+        }
+        
+        .comment-item {
+            padding: 10px;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        .comment-item:last-child {
+            border-bottom: none;
+        }
+        
+        .tutorial-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.8);
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .tutorial-content {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            max-width: 500px;
+            text-align: center;
+        }
+        
+        .hidden {
+            display: none !important;
+        }
+        
+        @media (max-width: 768px) {
+            .hero-section h1 {
+                font-size: 28px;
+            }
+            
+            .hero-section p {
+                font-size: 16px;
+            }
+            
+            .navbar-brand {
+                font-size: 20px;
+            }
+            
+            .btn-primary, .btn-success {
+                padding: 10px 20px;
+                font-size: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Tutorial Modal -->
+    <div id="tutorialModal" class="tutorial-modal hidden">
+        <div class="tutorial-content">
+            <h3>👋 Selamat Datang di ForumdeKita!</h3>
+            <p class="mt-3">Platform digital untuk partisipasi warga dalam pengembangan desa.</p>
+            <ul class="text-start mt-3">
+                <li>📝 Submit ide untuk kemajuan desa</li>
+                <li>👍 Vote ide terbaik</li>
+                <li>💬 Diskusi dengan warga lain</li>
+                <li>📊 Lihat transparansi APBDes</li>
+                <li>🏛️ Akses layanan publik</li>
+            </ul>
+            <button class="btn btn-primary mt-3" onclick="closeTutorial()">Mulai Sekarang</button>
+        </div>
+    </div>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="#" onclick="showPage('home')">
+                <i class="bi bi-house-heart-fill"></i> ForumdeKita
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto" id="navbarMenu">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" onclick="showPage('login')">Login</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" onclick="showPage('register')">Register</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="page-content">
+        <!-- Login Page -->
+        <div id="loginPage" class="container mt-5 hidden">
+            <div class="row justify-content-center">
+                <div class="col-md-6">
+                    <div class="card">
+                        <div class="card-body p-5">
+                            <h2 class="text-center mb-4">
+                                <i class="bi bi-box-arrow-in-right text-success"></i> Login
+                            </h2>
+                            <form id="loginForm">
+                                <div class="mb-3">
+                                    <label class="form-label">Email</label>
+                                    <input type="email" class="form-control" id="loginEmail" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Password</label>
+                                    <input type="password" class="form-control" id="loginPassword" required>
+                                </div>
+                                <div class="mb-3 form-check">
+                                    <input type="checkbox" class="form-check-input" id="rememberMe">
+                                    <label class="form-check-label" for="rememberMe">Ingat Saya</label>
+                                </div>
+                                <button type="submit" class="btn btn-primary w-100">Login</button>
+                            </form>
+                            <p class="text-center mt-3">
+                                Belum punya akun? <a href="#" onclick="showPage('register')">Register di sini</a>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Register Page -->
+        <div id="registerPage" class="container mt-5 hidden">
+            <div class="row justify-content-center">
+                <div class="col-md-6">
+                    <div class="card">
+                        <div class="card-body p-5">
+                            <h2 class="text-center mb-4">
+                                <i class="bi bi-person-plus-fill text-success"></i> Register
+                            </h2>
+                            <form id="registerForm">
+                                <div class="mb-3">
+                                    <label class="form-label">Nama Lengkap</label>
+                                    <input type="text" class="form-control" id="registerName" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Email</label>
+                                    <input type="email" class="form-control" id="registerEmail" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Password (minimal 6 karakter)</label>
+                                    <input type="password" class="form-control" id="registerPassword" required minlength="6">
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Konfirmasi Password</label>
+                                    <input type="password" class="form-control" id="registerConfirmPassword" required>
+                                </div>
+                                <button type="submit" class="btn btn-success w-100">Register</button>
+                            </form>
+                            <p class="text-center mt-3">
+                                Sudah punya akun? <a href="#" onclick="showPage('login')">Login di sini</a>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Home Page -->
+        <div id="homePage" class="hidden">
+            <div class="hero-section">
+                <div class="container">
+                    <h1>🏡 ForumdeKita</h1>
+                    <p>Platform Partisipasi Warga untuk Kemajuan Desa</p>
+                    <button class="btn btn-warning btn-lg" onclick="showPage('ideas')">
+                        <i class="bi bi-lightbulb-fill"></i> Mulai Submit Ide
+                    </button>
+                </div>
+            </div>
+
+            <div class="container">
+                <div class="row g-4">
+                    <div class="col-md-4">
+                        <div class="card text-center">
+                            <div class="card-body">
+                                <i class="bi bi-lightbulb icon-feature"></i>
+                                <h5>Submit Ide</h5>
+                                <p>Sampaikan ide kreatif untuk kemajuan desa</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card text-center">
+                            <div class="card-body">
+                                <i class="bi bi-hand-thumbs-up icon-feature"></i>
+                                <h5>Vote & Diskusi</h5>
+                                <p>Dukung ide terbaik dengan voting</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card text-center">
+                            <div class="card-body">
+                                <i class="bi bi-graph-up icon-feature"></i>
+                                <h5>Transparansi</h5>
+                                <p>Lihat laporan keuangan dan agenda desa</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-5">
+                    <h3 class="mb-4">💡 Ide Terpopuler</h3>
+                    <div id="topIdeasHome"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Ideas Page -->
+        <div id="ideasPage" class="container mt-4 hidden">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h2><i class="bi bi-lightbulb-fill text-warning"></i> Bank Ide Desa</h2>
+                <button class="btn btn-primary" onclick="showPage('submitIdea')">
+                    <i class="bi bi-plus-circle"></i> Submit Ide
+                </button>
+            </div>
+
+            <div class="mb-4">
+                <select class="form-select" id="filterCategory">
+                    <option value="semua">Semua Kategori</option>
+                    <option value="pembangunan">Pembangunan</option>
+                    <option value="lingkungan">Lingkungan</option>
+                    <option value="ekonomi">Ekonomi</option>
+                    <option value="pendidikan">Pendidikan</option>
+                    <option value="kesehatan">Kesehatan</option>
+                </select>
+            </div>
+
+            <div id="ideasList"></div>
+        </div>
+
+        <!-- Submit Idea Page -->
+        <div id="submitIdeaPage" class="container mt-4 hidden">
+            <h2 class="mb-4"><i class="bi bi-pencil-square"></i> Submit Ide Baru</h2>
+            <div class="card">
+                <div class="card-body">
+                    <form id="submitIdeaForm">
+                        <div class="mb-3">
+                            <label class="form-label">Judul Ide</label>
+                            <input type="text" class="form-control" id="ideaTitle" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Kategori</label>
+                            <select class="form-select" id="ideaCategory" required>
+                                <option value="">Pilih Kategori</option>
+                                <option value="pembangunan">🏗️ Pembangunan</option>
+                                <option value="lingkungan">🌳 Lingkungan</option>
+                                <option value="ekonomi">💼 Ekonomi</option>
+                                <option value="pendidikan">📚 Pendidikan</option>
+                                <option value="kesehatan">🏥 Kesehatan</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Deskripsi Ide</label>
+                            <textarea class="form-control" id="ideaDescription" rows="5" required></textarea>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Upload Foto/Video (Opsional)</label>
+                            <input type="file" class="form-control" id="ideaMedia" accept="image/*,video/*">
+                        </div>
+                        <div class="mb-3 form-check">
+                            <input type="checkbox" class="form-check-input" id="ideaAnonymous">
+                            <label class="form-check-label" for="ideaAnonymous">Submit sebagai Anonim</label>
+                        </div>
+                        <button type="submit" class="btn btn-success btn-lg w-100">
+                            <i class="bi bi-send-fill"></i> Submit Ide
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Profile Desa Page -->
+        <div id="profilePage" class="container mt-4 hidden">
+            <h2 class="mb-4"><i class="bi bi-building"></i> Profil Desa</h2>
+            
+            <div class="card mb-4">
+                <div class="card-body">
+                    <h4>Desa Sejahtera</h4>
+                    <p><i class="bi bi-geo-alt-fill"></i> Kecamatan Grogol, Kabupaten Jawa Tengah</p>
+                    
+                    <div class="mt-4">
+                        <h5>Data Demografi</h5>
+                        <div class="row mt-3">
+                            <div class="col-md-3 col-6 text-center mb-3">
+                                <div class="card bg-primary text-white">
+                                    <div class="card-body">
+                                        <h3>2.450</h3>
+                                        <small>Penduduk</small>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-3 col-6 text-center mb-3">
+                                <div class="card bg-success text-white">
+                                    <div class="card-body">
+                                        <h3>650</h3>
+                                        <small>KK</small>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-3 col-6 text-center mb-3">
+                                <div class="card bg-warning text-dark">
+                                    <div class="card-body">
+                                        <h3>125</h3>
+                                        <small>UMKM</small>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-3 col-6 text-center mb-3">
+                                <div class="card bg-info text-white">
+                                    <div class="card-body">
+                                        <h3>15 km²</h3>
+                                        <small>Luas Wilayah</small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-4">
+                        <h5>Potensi Desa</h5>
+                        <ul>
+                            <li>Wisata Alam: Air Terjun Sejahtera</li>
+                            <li>Pertanian: Padi, Jagung, Sayuran</li>
+                            <li>UMKM: Kerajinan Bambu, Makanan Tradisional</li>
+                            <li>Peternakan: Sapi, Kambing, Ayam</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-body">
+                    <h5>Dashboard APBDes 2025</h5>
+                    <canvas id="budgetChart" height="100"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <!-- Services Page -->
+        <div id="servicesPage" class="container mt-4 hidden">
+            <h2 class="mb-4"><i class="bi bi-gear-fill"></i> Layanan Publik</h2>
+            
+            <div class="row g-4">
+                <div class="col-md-6">
+                    <div class="card">
+                        <div class="card-body">
+                            <h5><i class="bi bi-exclamation-triangle-fill text-warning"></i> Pengaduan Online</h5>
+                            <p>Laporkan masalah di desa Anda</p>
+                            <button class="btn btn-primary" onclick="showComplaintForm()">Buat Pengaduan</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="card">
+                        <div class="card-body">
+                            <h5><i class="bi bi-file-earmark-text-fill text-success"></i> Surat Administrasi</h5>
+                            <p>Cetak surat keterangan online</p>
+                            <button class="btn btn-success" onclick="showLetterForm()">Buat Surat</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="card">
+                        <div class="card-body">
+                            <h5><i class="bi bi-shop text-info"></i> Galeri UMKM</h5>
+                            <p>Produk lokal desa kami</p>
+                            <button class="btn btn-info text-white" onclick="showUMKM()">Lihat Produk</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="card">
+                        <div class="card-body">
+                            <h5><i class="bi bi-cash-coin text-warning"></i> Pembayaran</h5>
+                            <p>Bayar iuran & PBB desa</p>
+                            <button class="btn btn-warning" onclick="showPayment()">Bayar Sekarang</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Complaint Form (Hidden by default) -->
+            <div id="complaintFormSection" class="mt-4 hidden">
+                <div class="card">
+                    <div class="card-body">
+                        <h5>Form Pengaduan</h5>
+                        <form id="complaintForm">
+                            <div class="mb-3">
+                                <label class="form-label">Jenis Pengaduan</label>
+                                <select class="form-select" required>
+                                    <option value="">Pilih Jenis</option>
+                                    <option>Jalan Rusak</option>
+                                    <option>Sampah Menumpuk</option>
+                                    <option>Lampu Jalan Mati</option>
+                                    <option>Drainase Tersumbat</option>
+                                    <option>Lainnya</option>
+                                </select>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Deskripsi</label>
+                                <textarea class="form-control" rows="4" required></textarea>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Lokasi</label>
+                                <input type="text" class="form-control" required>
+                            </div>
+                            <button type="submit" class="btn btn-primary">Submit Pengaduan</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- News Page -->
+        <div id="newsPage" class="container mt-4 hidden">
+            <h2 class="mb-4"><i class="bi bi-newspaper"></i> Berita & Agenda</h2>
+            
+            <div class="card mb-4">
+                <div class="card-body">
+                    <h5>Kalender Event Desa</h5>
+                    <div class="list-group mt-3">
+                        <div class="list-group-item">
+                            <strong>10 Feb 2026</strong> - Musrenbang Desa
+                        </div>
+                        <div class="list-group-item">
+                            <strong>17 Feb 2026</strong> - Pelatihan UMKM
+                        </div>
+                        <div class="list-group-item">
+                            <strong>20 Feb 2026</strong> - Gotong Royong Bersih Desa
+                        </div>
+                        <div class="list-group-item">
+                            <strong>28 Feb 2026</strong> - Pasar Tani Bulanan
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-body">
+                    <h5>Pengumuman Terbaru</h5>
+                    <div class="mt-3">
+                        <div class="mb-3 pb-3 border-bottom">
+                            <strong>Pendaftaran Bantuan UMKM Dibuka!</strong>
+                            <p class="mb-1 text-muted small">1 Feb 2026</p>
+                            <p>Desa membuka pendaftaran bantuan modal UMKM Rp 5 juta...</p>
+                        </div>
+                        <div class="mb-3 pb-3 border-bottom">
+                            <strong>Perbaikan Jalan Desa Selesai</strong>
+                            <p class="mb-1 text-muted small">28 Jan 2026</p>
+                            <p>Proyek perbaikan jalan RT 05 telah selesai dilaksanakan...</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bottom Navigation -->
+    <div class="bottom-nav" id="bottomNav">
+        <div class="d-flex">
+            <a href="#" class="bottom-nav-item active" onclick="showPage('home')">
+                <i class="bi bi-house-fill"></i>
+                <span>Beranda</span>
+            </a>
+            <a href="#" class="bottom-nav-item" onclick="showPage('ideas')">
+                <i class="bi bi-lightbulb-fill"></i>
+                <span>Ide</span>
+            </a>
+            <a href="#" class="bottom-nav-item" onclick="showPage('profile')">
+                <i class="bi bi-building"></i>
+                <span>Profil</span>
+            </a>
+            <a href="#" class="bottom-nav-item" onclick="showPage('services')">
+                <i class="bi bi-gear-fill"></i>
+                <span>Layanan</span>
+            </a>
+            <a href="#" class="bottom-nav-item" onclick="showPage('news')">
+                <i class="bi bi-newspaper"></i>
+                <span>Berita</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- Bootstrap Bundle with Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        // ===== SERVICE WORKER & PWA =====
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('data:text/javascript;base64,' + btoa(`
+                    const CACHE_NAME = 'forumdekita-v1';
+                    const urlsToCache = ['/'];
+                    
+                    self.addEventListener('install', event => {
+                        event.waitUntil(
+                            caches.open(CACHE_NAME)
+                                .then(cache => cache.addAll(urlsToCache))
+                        );
+                    });
+                    
+                    self.addEventListener('fetch', event => {
+                        event.respondWith(
+                            caches.match(event.request)
+                                .then(response => response || fetch(event.request))
+                        );
+                    });
+                `)).catch(err => console.log('Service Worker registration failed'));
+            });
+        }
+
+        // Manifest JSON
+        const manifestData = {
+            "name": "ForumdeKita",
+            "short_name": "ForumdeKita",
+            "start_url": "./",
+            "display": "standalone",
+            "background_color": "#4CAF50",
+            "theme_color": "#4CAF50",
+            "description": "Platform partisipasi warga untuk pengembangan desa",
+            "icons": [{
+                "src": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxOTIiIGhlaWdodD0iMTkyIj48cmVjdCB3aWR0aD0iMTkyIiBoZWlnaHQ9IjE5MiIgZmlsbD0iIzRDQUY1MCIvPjx0ZXh0IHg9Ijk2IiB5PSIxMjAiIGZvbnQtc2l6ZT0iODQiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IndoaXRlIj7wn4+hPC90ZXh0Pjwvc3ZnPg==",
+                "sizes": "192x192",
+                "type": "image/svg+xml"
+            }]
+        };
+        
+        const manifestBlob = new Blob([JSON.stringify(manifestData)], {type: 'application/json'});
+        const manifestURL = URL.createObjectURL(manifestBlob);
+        document.getElementById('manifest-placeholder').setAttribute('href', manifestURL);
+
+        // ===== DATA MANAGEMENT =====
+        class DataManager {
+            constructor() {
+                this.init();
+            }
+
+            init() {
+                if (!localStorage.getItem('users')) {
+                    localStorage.setItem('users', JSON.stringify([]));
+                }
+                if (!localStorage.getItem('ideas')) {
+                    localStorage.setItem('ideas', JSON.stringify(this.getSampleIdeas()));
+                }
+            }
+
+            getSampleIdeas() {
+                return [
+                    {
+                        id: 1,
+                        title: "Perbaikan Jalan Desa RT 03",
+                        category: "pembangunan",
+                        description: "Jalan di RT 03 banyak yang berlubang, perlu diperbaiki untuk keselamatan warga",
+                        author: "Budi Santoso",
+                        anonymous: false,
+                        votes: 45,
+                        comments: [],
+                        date: new Date().toISOString(),
+                        voters: []
+                    },
+                    {
+                        id: 2,
+                        title: "Bank Sampah Desa",
+                        category: "lingkungan",
+                        description: "Membuat bank sampah untuk mengelola sampah dan meningkatkan kebersihan lingkungan",
+                        author: "Anonim",
+                        anonymous: true,
+                        votes: 38,
+                        comments: [],
+                        date: new Date().toISOString(),
+                        voters: []
+                    },
+                    {
+                        id: 3,
+                        title: "Pelatihan Digital Marketing UMKM",
+                        category: "ekonomi",
+                        description: "Mengadakan pelatihan digital marketing agar UMKM desa bisa berjualan online",
+                        author: "Siti Rahayu",
+                        anonymous: false,
+                        votes: 52,
+                        comments: [],
+                        date: new Date().toISOString(),
+                        voters: []
+                    }
+                ];
+            }
+
+            hashPassword(password) {
+                // Simple hash function (in production use bcrypt or similar)
+                let hash = 0;
+                for (let i = 0; i < password.length; i++) {
+                    const char = password.charCodeAt(i);
+                    hash = ((hash << 5) - hash) + char;
+                    hash = hash & hash;
+                }
+                return hash.toString(36);
+            }
+
+            registerUser(name, email, password) {
+                const users = JSON.parse(localStorage.getItem('users'));
+                
+                if (users.find(u => u.email === email)) {
+                    return { success: false, message: 'Email sudah terdaftar!' };
+                }
+
+                const newUser = {
+                    id: Date.now(),
+                    name,
+                    email,
+                    password: this.hashPassword(password),
+                    createdAt: new Date().toISOString()
+                };
+
+                users.push(newUser);
+                localStorage.setItem('users', JSON.stringify(users));
+                return { success: true, message: 'Registrasi berhasil!' };
+            }
+
+            loginUser(email, password, remember) {
+                const users = JSON.parse(localStorage.getItem('users'));
+                const user = users.find(u => u.email === email && u.password === this.hashPassword(password));
+
+                if (user) {
+                    const session = {
+                        userId: user.id,
+                        name: user.name,
+                        email: user.email,
+                        loginTime: new Date().toISOString(),
+                        remember: remember
+                    };
+                    localStorage.setItem('session', JSON.stringify(session));
+                    return { success: true, user: session };
+                }
+
+                return { success: false, message: 'Email atau password salah!' };
+            }
+
+            logoutUser() {
+                localStorage.removeItem('session');
+            }
+
+            getSession() {
+                const session = localStorage.getItem('session');
+                return session ? JSON.parse(session) : null;
+            }
+
+            addIdea(ideaData) {
+                const ideas = JSON.parse(localStorage.getItem('ideas'));
+                const session = this.getSession();
+                
+                const newIdea = {
+                    id: Date.now(),
+                    ...ideaData,
+                    author: ideaData.anonymous ? 'Anonim' : session.name,
+                    votes: 0,
+                    comments: [],
+                    date: new Date().toISOString(),
+                    voters: []
+                };
+
+                ideas.unshift(newIdea);
+                localStorage.setItem('ideas', JSON.stringify(ideas));
+                return newIdea;
+            }
+
+            getIdeas(category = 'semua') {
+                const ideas = JSON.parse(localStorage.getItem('ideas'));
+                if (category === 'semua') return ideas;
+                return ideas.filter(idea => idea.category === category);
+            }
+
+            voteIdea(ideaId) {
+                const ideas = JSON.parse(localStorage.getItem('ideas'));
+                const session = this.getSession();
+                const ideaIndex = ideas.findIndex(i => i.id === ideaId);
+                
+                if (ideaIndex !== -1) {
+                    const idea = ideas[ideaIndex];
+                    if (!idea.voters) idea.voters = [];
+                    
+                    const voterIndex = idea.voters.indexOf(session.userId);
+                    if (voterIndex === -1) {
+                        idea.voters.push(session.userId);
+                        idea.votes++;
+                    } else {
+                        idea.voters.splice(voterIndex, 1);
+                        idea.votes--;
+                    }
+                    
+                    ideas[ideaIndex] = idea;
+                    localStorage.setItem('ideas', JSON.stringify(ideas));
+                    return idea;
+                }
+                return null;
+            }
+
+            hasVoted(ideaId) {
+                const ideas = JSON.parse(localStorage.getItem('ideas'));
+                const session = this.getSession();
+                const idea = ideas.find(i => i.id === ideaId);
+                return idea && idea.voters && idea.voters.includes(session.userId);
+            }
+
+            addComment(ideaId, comment) {
+                const ideas = JSON.parse(localStorage.getItem('ideas'));
+                const session = this.getSession();
+                const ideaIndex = ideas.findIndex(i => i.id === ideaId);
+                
+                if (ideaIndex !== -1) {
+                    if (!ideas[ideaIndex].comments) ideas[ideaIndex].comments = [];
+                    ideas[ideaIndex].comments.push({
+                        id: Date.now(),
+                        author: session.name,
+                        text: comment,
+                        date: new Date().toISOString()
+                    });
+                    localStorage.setItem('ideas', JSON.stringify(ideas));
+                }
+            }
+        }
+
+        const dataManager = new DataManager();
+
+        // ===== UI MANAGEMENT =====
+        function showPage(pageName) {
+            // Hide all pages
+            document.querySelectorAll('[id$="Page"]').forEach(page => {
+                page.classList.add('hidden');
+            });
+
+            // Check if user is logged in
+            const session = dataManager.getSession();
+            
+            // Pages that require login
+            const protectedPages = ['home', 'ideas', 'submitIdea', 'profile', 'services', 'news'];
+            
+            if (!session && protectedPages.includes(pageName)) {
+                showPage('login');
+                alert('Silakan login terlebih dahulu!');
+                return;
+            }
+
+            // Show requested page
+            document.getElementById(pageName + 'Page').classList.remove('hidden');
+
+            // Update navbar
+            updateNavbar(session);
+
+            // Update bottom nav
+            updateBottomNav(pageName);
+
+            // Load page-specific content
+            if (pageName === 'ideas') {
+                loadIdeas();
+            } else if (pageName === 'home') {
+                loadTopIdeas();
+            } else if (pageName === 'profile') {
+                loadBudgetChart();
+            }
+
+            // Show/hide bottom nav
+            if (session && protectedPages.includes(pageName)) {
+                document.getElementById('bottomNav').classList.add('active');
+            } else {
+                document.getElementById('bottomNav').classList.remove('active');
+            }
+        }
+
+        function updateNavbar(session) {
+            const navbarMenu = document.getElementById('navbarMenu');
+            if (session) {
+                navbarMenu.innerHTML = `
+                    <li class="nav-item">
+                        <span class="nav-link">👋 ${session.name}</span>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" onclick="logout()">Logout</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" onclick="toggleDarkMode()">
+                            <i class="bi bi-moon-fill"></i>
+                        </a>
+                    </li>
+                `;
+            } else {
+                navbarMenu.innerHTML = `
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" onclick="showPage('login')">Login</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" onclick="showPage('register')">Register</a>
+                    </li>
+                `;
+            }
+        }
+
+        function updateBottomNav(currentPage) {
+            document.querySelectorAll('.bottom-nav-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            
+            const pageMap = {
+                'home': 0,
+                'ideas': 1,
+                'profile': 2,
+                'services': 3,
+                'news': 4
+            };
+            
+            if (pageMap[currentPage] !== undefined) {
+                document.querySelectorAll('.bottom-nav-item')[pageMap[currentPage]].classList.add('active');
+            }
+        }
+
+        function logout() {
+            if (confirm('Yakin ingin logout?')) {
+                dataManager.logoutUser();
+                showPage('login');
+            }
+        }
+
+        function toggleDarkMode() {
+            document.body.classList.toggle('dark-mode');
+            localStorage.setItem('darkMode', document.body.classList.contains('dark-mode'));
+        }
+
+        // ===== IDEAS MANAGEMENT =====
+        function loadIdeas() {
+            const category = document.getElementById('filterCategory').value;
+            const ideas = dataManager.getIdeas(category);
+            const ideasList = document.getElementById('ideasList');
+
+            if (ideas.length === 0) {
+                ideasList.innerHTML = '<p class="text-center text-muted">Belum ada ide untuk kategori ini</p>';
+                return;
+            }
+
+            ideasList.innerHTML = ideas.map(idea => `
+                <div class="card idea-card mb-3">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-start mb-2">
+                            <h5>${idea.title}</h5>
+                            <span class="badge badge-category bg-${getCategoryColor(idea.category)}">
+                                ${getCategoryIcon(idea.category)} ${idea.category}
+                            </span>
+                        </div>
+                        <p class="text-muted mb-2">
+                            <i class="bi bi-person-circle"></i> ${idea.author} • 
+                            <i class="bi bi-calendar3"></i> ${formatDate(idea.date)}
+                        </p>
+                        <p>${idea.description}</p>
+                        
+                        <div class="d-flex justify-content-between align-items-center mt-3">
+                            <div class="vote-section">
+                                <button class="vote-btn ${dataManager.hasVoted(idea.id) ? 'active' : ''}" 
+                                        onclick="voteIdea(${idea.id})">
+                                    <i class="bi bi-hand-thumbs-up-fill"></i>
+                                </button>
+                                <span><strong>${idea.votes}</strong> suara</span>
+                            </div>
+                            <button class="btn btn-sm btn-outline-primary" onclick="toggleComments(${idea.id})">
+                                <i class="bi bi-chat-dots"></i> ${idea.comments ? idea.comments.length : 0} Komentar
+                            </button>
+                        </div>
+
+                        <div id="comments-${idea.id}" class="comment-section hidden">
+                            <div class="mb-3">
+                                ${idea.comments && idea.comments.length > 0 ? idea.comments.map(comment => `
+                                    <div class="comment-item">
+                                        <strong>${comment.author}</strong>
+                                        <small class="text-muted">${formatDate(comment.date)}</small>
+                                        <p class="mb-0">${comment.text}</p>
+                                    </div>
+                                `).join('') : '<p class="text-muted">Belum ada komentar</p>'}
+                            </div>
+                            <div class="input-group">
+                                <input type="text" class="form-control" id="comment-input-${idea.id}" 
+                                       placeholder="Tulis komentar...">
+                                <button class="btn btn-primary" onclick="addComment(${idea.id})">Kirim</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function loadTopIdeas() {
+            const ideas = dataManager.getIdeas().sort((a, b) => b.votes - a.votes).slice(0, 3);
+            const container = document.getElementById('topIdeasHome');
+
+            if (ideas.length === 0) {
+                container.innerHTML = '<p class="text-center text-muted">Belum ada ide</p>';
+                return;
+            }
+
+            container.innerHTML = ideas.map((idea, index) => `
+                <div class="card mb-3">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-start">
+                            <div class="flex-grow-1">
+                                <span class="badge bg-warning text-dark">#${index + 1} Terpopuler</span>
+                                <h5 class="mt-2">${idea.title}</h5>
+                                <p class="text-muted mb-2">${idea.description.substring(0, 100)}...</p>
+                                <div class="vote-section">
+                                    <i class="bi bi-hand-thumbs-up-fill text-primary"></i>
+                                    <strong>${idea.votes}</strong> suara
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function voteIdea(ideaId) {
+            dataManager.voteIdea(ideaId);
+            loadIdeas();
+        }
+
+        function toggleComments(ideaId) {
+            const commentsDiv = document.getElementById(`comments-${ideaId}`);
+            commentsDiv.classList.toggle('hidden');
+        }
+
+        function addComment(ideaId) {
+            const input = document.getElementById(`comment-input-${ideaId}`);
+            const comment = input.value.trim();
+            
+            if (comment) {
+                dataManager.addComment(ideaId, comment);
+                input.value = '';
+                loadIdeas();
+            }
+        }
+
+        // ===== HELPER FUNCTIONS =====
+        function getCategoryColor(category) {
+            const colors = {
+                'pembangunan': 'primary',
+                'lingkungan': 'success',
+                'ekonomi': 'warning',
+                'pendidikan': 'info',
+                'kesehatan': 'danger'
+            };
+            return colors[category] || 'secondary';
+        }
+
+        function getCategoryIcon(category) {
+            const icons = {
+                'pembangunan': '🏗️',
+                'lingkungan': '🌳',
+                'ekonomi': '💼',
+                'pendidikan': '📚',
+                'kesehatan': '🏥'
+            };
+            return icons[category] || '📌';
+        }
+
+        function formatDate(dateString) {
+            const date = new Date(dateString);
+            const options = { day: 'numeric', month: 'short', year: 'numeric' };
+            return date.toLocaleDateString('id-ID', options);
+        }
+
+        // ===== FORM HANDLERS =====
+        document.getElementById('registerForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('registerName').value;
+            const email = document.getElementById('registerEmail').value;
+            const password = document.getElementById('registerPassword').value;
+            const confirmPassword = document.getElementById('registerConfirmPassword').value;
+
+            if (password !== confirmPassword) {
+                alert('Password tidak cocok!');
+                return;
+            }
+
+            const result = dataManager.registerUser(name, email, password);
+            alert(result.message);
+
+            if (result.success) {
+                showPage('login');
+            }
+        });
+
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+            const remember = document.getElementById('rememberMe').checked;
+
+            const result = dataManager.loginUser(email, password, remember);
+
+            if (result.success) {
+                showPage('home');
+            } else {
+                alert(result.message);
+            }
+        });
+
+        document.getElementById('submitIdeaForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const ideaData = {
+                title: document.getElementById('ideaTitle').value,
+                category: document.getElementById('ideaCategory').value,
+                description: document.getElementById('ideaDescription').value,
+                anonymous: document.getElementById('ideaAnonymous').checked
+            };
+
+            dataManager.addIdea(ideaData);
+            alert('Ide berhasil disubmit!');
+            
+            this.reset();
+            showPage('ideas');
+        });
+
+        document.getElementById('filterCategory').addEventListener('change', loadIdeas);
+
+        // ===== SERVICE PAGE FUNCTIONS =====
+        function showComplaintForm() {
+            document.getElementById('complaintFormSection').classList.remove('hidden');
+        }
+
+        function showLetterForm() {
+            alert('Fitur surat administrasi akan segera hadir!');
+        }
+
+        function showUMKM() {
+            alert('Galeri UMKM akan segera hadir!');
+        }
+
+        function showPayment() {
+            alert('Sistem pembayaran akan segera terintegrasi dengan Midtrans/Xendit!');
+        }
+
+        document.getElementById('complaintForm')?.addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Pengaduan berhasil dikirim! Nomor tiket: #' + Date.now().toString().slice(-6));
+            this.reset();
+            document.getElementById('complaintFormSection').classList.add('hidden');
+        });
+
+        // ===== CHART =====
+        function loadBudgetChart() {
+            const canvas = document.getElementById('budgetChart');
+            if (!canvas) return;
+
+            const ctx = canvas.getContext('2d');
+            const width = canvas.width;
+            const height = canvas.height;
+
+            // Simple pie chart
+            const data = [
+                { label: 'Pembangunan', value: 40, color: '#2196F3' },
+                { label: 'Pendidikan', value: 25, color: '#4CAF50' },
+                { label: 'Kesehatan', value: 20, color: '#FF9800' },
+                { label: 'Lainnya', value: 15, color: '#9E9E9E' }
+            ];
+
+            let currentAngle = 0;
+            const centerX = width / 2;
+            const centerY = height / 2;
+            const radius = Math.min(width, height) / 3;
+
+            data.forEach(item => {
+                const sliceAngle = (item.value / 100) * 2 * Math.PI;
+                
+                ctx.beginPath();
+                ctx.moveTo(centerX, centerY);
+                ctx.arc(centerX, centerY, radius, currentAngle, currentAngle + sliceAngle);
+                ctx.closePath();
+                ctx.fillStyle = item.color;
+                ctx.fill();
+
+                currentAngle += sliceAngle;
+            });
+
+            // Legend
+            let legendY = 20;
+            data.forEach(item => {
+                ctx.fillStyle = item.color;
+                ctx.fillRect(width - 150, legendY, 20, 20);
+                ctx.fillStyle = '#333';
+                ctx.font = '14px Poppins';
+                ctx.fillText(`${item.label}: ${item.value}%`, width - 120, legendY + 15);
+                legendY += 30;
+            });
+        }
+
+        // ===== TUTORIAL =====
+        function closeTutorial() {
+            document.getElementById('tutorialModal').classList.add('hidden');
+            localStorage.setItem('tutorialShown', 'true');
+        }
+
+        // ===== INITIALIZATION =====
+        window.addEventListener('load', function() {
+            // Check session and auto-login
+            const session = dataManager.getSession();
+            
+            if (session) {
+                showPage('home');
+            } else {
+                showPage('login');
+            }
+
+            // Show tutorial for first-time users
+            if (!localStorage.getItem('tutorialShown')) {
+                setTimeout(() => {
+                    document.getElementById('tutorialModal').classList.remove('hidden');
+                }, 500);
+            }
+
+            // Load dark mode preference
+            if (localStorage.getItem('darkMode') === 'true') {
+                document.body.classList.add('dark-mode');
+            }
+        });
+
+        // Install PWA prompt
+        let deferredPrompt;
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredPrompt = e;
+            
+            // Show install button/banner if desired
+            console.log('PWA dapat diinstall!');
+        });
+    </script>
+</body>
+</html>
